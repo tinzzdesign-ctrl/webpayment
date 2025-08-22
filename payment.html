@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PAYMENT ZYEE MARKET</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: url('https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80') no-repeat center center fixed;
+      background-size: cover;
+      text-align: center;
+      padding: 50px;
+      color: white;
+      overflow: hidden;
+    }
+    /* Container bintang jatuh */
+    .stars {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      overflow: hidden;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .star {
+      position: absolute;
+      width: 2px;
+      height: 80px;
+      background: linear-gradient(white, transparent);
+      opacity: 0.8;
+      animation: falling 3s linear infinite;
+    }
+    @keyframes falling {
+      from {
+        transform: translateY(-100px) translateX(0) rotate(45deg);
+        opacity: 1;
+      }
+      to {
+        transform: translateY(100vh) translateX(-200px) rotate(45deg);
+        opacity: 0;
+      }
+    }
+
+    .card {
+      position: relative;
+      z-index: 1;
+      background: rgba(0, 0, 0, 0.85);
+      padding: 25px;
+      border-radius: 20px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.6);
+      max-width: 480px;
+      margin: auto;
+    }
+    h1 {
+      font-size: 32px;
+      margin-bottom: 20px;
+      color: #00d4ff;
+      text-shadow: 0 0 10px #00d4ff, 0 0 20px #0077ff, 0 0 40px #00f7ff;
+      animation: glowPulse 2s infinite alternate;
+    }
+    @keyframes glowPulse {
+      from {
+        text-shadow: 0 0 10px #00d4ff, 0 0 20px #0077ff, 0 0 40px #00f7ff;
+        color: #00eaff;
+      }
+      to {
+        text-shadow: 0 0 20px #00f7ff, 0 0 40px #00d4ff, 0 0 60px #25D366;
+        color: #25f7a5;
+      }
+    }
+    .info {
+      font-size: 20px;
+      margin: 15px 0;
+      font-weight: bold;
+      color: #ffcc00;
+    }
+    .btn {
+      display: inline-block;
+      margin: 10px 5px;
+      padding: 14px 24px;
+      background: linear-gradient(90deg, #00d4ff, #25D366);
+      color: white;
+      text-decoration: none;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      border: none;
+      transition: all 0.3s ease-in-out;
+      box-shadow: 0 0 10px #00d4ff, 0 0 20px #25D366;
+    }
+    .btn:hover {
+      transform: scale(1.08);
+      box-shadow: 0 0 20px #00d4ff, 0 0 40px #25D366, 0 0 60px #00f7ff;
+    }
+    .note {
+      margin-top: 15px;
+      color: #ccc;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Latar bintang jatuh -->
+  <div class="stars" id="stars"></div>
+
+  <div class="card">
+    <h1>PAYMENT ZYEE MARKET</h1>
+
+    <div class="info">Nomor Dana: 
+      <span id="danaNumber">085716132707</span>
+    </div>
+
+    <!-- Tombol Copy -->
+    <button class="btn" onclick="copyDana()">⚡ Copy Nomor Dana 085716132707 ⚡</button>
+
+    <p><strong style="color:#ff6666;">🌌 QR MINTA KE ADMIN 🌌</strong></p>
+
+    <!-- Tombol WhatsApp -->
+    <a class="btn" href="https://wa.me/6285716132707?text=Halo%20Admin,%20saya%20minta%20QR%20untuk%20pembayaran" target="_blank">
+      💬 Chat WhatsApp Admin
+    </a>
+
+    <p class="note">Klik tombol untuk salin nomor atau langsung hubungi Admin via WhatsApp.</p>
+  </div>
+
+  <script>
+    // Copy nomor Dana
+    function copyDana() {
+      const danaNumber = document.getElementById("danaNumber").innerText;
+      navigator.clipboard.writeText(danaNumber).then(() => {
+        alert("Nomor Dana berhasil disalin: " + danaNumber);
+      });
+    }
+
+    // Popup notifikasi saat masuk
+    window.onload = function() {
+      setTimeout(() => {
+        alert("✨ Selamat Datang di PAYMENT ZYEE MARKET ✨\n\nSilakan lakukan pembayaran sesuai instruksi.");
+      }, 500);
+
+      // Generate bintang jatuh
+      const starsContainer = document.getElementById("stars");
+      for (let i = 0; i < 15; i++) {
+        let star = document.createElement("div");
+        star.className = "star";
+        star.style.left = Math.random() * window.innerWidth + "px";
+        star.style.animationDuration = (2 + Math.random() * 3) + "s";
+        star.style.opacity = Math.random();
+        starsContainer.appendChild(star);
+      }
+    }
+  </script>
+
+</body>
+</html>
